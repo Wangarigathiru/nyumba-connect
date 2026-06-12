@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sign In — Nyumba KE</title>
+  <meta name="description" content="Sign in to your Nyumba KE account to browse Nairobi properties." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/auth.css" />
+</head>
+<body class="auth-body">
+
+<!-- Decorative background -->
+<div class="auth-bg" aria-hidden="true">
+  <div class="auth-orb auth-orb-1"></div>
+  <div class="auth-orb auth-orb-2"></div>
+</div>
+
+<!-- Auth Layout -->
+<div class="auth-layout">
+  <!-- Left panel (decorative / brand) -->
+  <aside class="auth-panel" aria-hidden="true">
+    <a href="index.html" class="auth-logo">Nyumba <span>KE</span></a>
+    <h2 class="auth-panel-headline">Welcome back to Nairobi's #1 property platform</h2>
+    <p class="auth-panel-sub">Thousands of verified listings. Direct landlord contact. No hidden fees.</p>
+    <div class="auth-panel-stats">
+      <div class="ap-stat">
+        <strong>2,400+</strong>
+        <span>Active listings</span>
+      </div>
+      <div class="ap-stat">
+        <strong>850+</strong>
+        <span>Verified landlords</span>
+      </div>
+      <div class="ap-stat">
+        <strong>12,000+</strong>
+        <span>Happy tenants</span>
+      </div>
+    </div>
+    <div class="auth-testimonial">
+      <div class="at-quote">"Found my Kilimani apartment in 3 days."</div>
+      <div class="at-author">
+        <div class="at-avatar" style="background:#00D4FF;color:#101820;">A</div>
+        <div>
+          <strong>Amina Odhiambo</strong>
+          <span>Tenant, Kilimani</span>
+        </div>
+      </div>
+    </div>
+    <div class="auth-panel-visual" aria-hidden="true">
+      <div class="building-silhouette">
+        <div class="bldg b1"></div>
+        <div class="bldg b2"></div>
+        <div class="bldg b3"></div>
+        <div class="bldg b4"></div>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Right panel (form) -->
+  <main class="auth-form-panel">
+    <div class="auth-form-wrap">
+      <!-- Mobile logo (hidden on desktop) -->
+      <a href="index.html" class="auth-logo-mobile">Nyumba <span>KE</span></a>
+
+      <div class="auth-form-header">
+        <h1>Sign in to your account</h1>
+        <p>New to Nyumba KE? <a href="register.html">Create a free account</a></p>
+      </div>
+
+      <!-- Social login -->
+      <div class="social-login" role="group" aria-label="Sign in with social accounts">
+        <button class="social-btn" id="googleBtn" type="button">
+          <svg width="20" height="20" viewBox="0 0 24 24"><path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" fill="#4285F4"/><path d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" fill="#34A853"/><path d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z" fill="#FBBC05"/><path d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z" fill="#EA4335"/></svg>
+          Continue with Google
+        </button>
+        <button class="social-btn" id="facebookBtn" type="button">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="#1877F2"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
+          Continue with Facebook
+        </button>
+      </div>
+
+      <div class="auth-divider"><span>or sign in with email</span></div>
+
+      <!-- Login form -->
+      <form id="loginForm" novalidate aria-label="Login form">
+        <div class="form-group" style="margin-bottom:20px;">
+          <label for="email">Email address</label>
+          <div class="input-wrap">
+            <span class="input-icon">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,12 2,6"/></svg>
+            </span>
+            <input class="has-icon" type="email" id="email" name="email" placeholder="you@example.com" autocomplete="email" />
+          </div>
+          <span class="field-error" id="emailError" role="alert"></span>
+        </div>
+
+        <div class="form-group" style="margin-bottom:12px;">
+          <label for="password">Password</label>
+          <div class="input-wrap">
+            <span class="input-icon">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+            </span>
+            <input class="has-icon" type="password" id="password" name="password" placeholder="••••••••" autocomplete="current-password" />
+            <button type="button" class="toggle-password" aria-label="Show password">👁️</button>
+          </div>
+          <span class="field-error" id="passwordError" role="alert"></span>
+        </div>
+
+        <div class="form-row-split" style="margin-bottom:24px;">
+          <label class="checkbox-label">
+            <input type="checkbox" id="remember" name="remember" />
+            <span class="checkbox-custom"></span>
+            Remember me
+          </label>
+          <a href="#" class="forgot-link" id="forgotBtn">Forgot password?</a>
+        </div>
+
+        <button type="submit" class="btn btn-primary btn-full btn-lg" id="loginBtn">
+          Sign In
+        </button>
+
+        <div class="form-note">
+          By signing in, you agree to our <a href="#">Terms of Service</a> and <a href="#">Privacy Policy</a>.
+        </div>
+      </form>
+
+      <!-- Landlord/Agent CTA -->
+      <div class="auth-landlord-cta">
+        <span>Are you a landlord or agent?</span>
+        <a href="register.html?type=landlord" class="btn btn-secondary btn-sm">List Property Free →</a>
+      </div>
+    </div>
+  </main>
+</div>
+
+<!-- Forgot password modal -->
+<div class="modal-overlay" id="forgotModal" role="dialog" aria-modal="true" aria-label="Reset password" aria-hidden="true">
+  <div class="modal-box">
+    <button class="modal-close" id="forgotClose" aria-label="Close">×</button>
+    <div class="modal-icon">📧</div>
+    <h2>Reset your password</h2>
+    <p>Enter your email and we'll send a reset link to your inbox.</p>
+    <form id="forgotForm" novalidate>
+      <div class="form-group" style="margin-bottom:20px;">
+        <label for="forgotEmail">Email address</label>
+        <div class="input-wrap">
+          <span class="input-icon">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,12 2,6"/></svg>
+          </span>
+          <input class="has-icon" type="email" id="forgotEmail" placeholder="your@email.com" autocomplete="email" />
+        </div>
+        <span class="field-error" id="forgotEmailError" role="alert"></span>
+      </div>
+      <button type="submit" class="btn btn-primary btn-full">Send Reset Link</button>
+    </form>
+  </div>
+</div>
+
+<script src="js/main.js"></script>
+<script src="js/login.js"></script>
+</body>
+</html>

@@ -1,0 +1,248 @@
+/* ============================================================
+   NYUMBA KE — Auth Pages (Login + Register)
+   ============================================================ */
+
+body.auth-body { min-height: 100vh; background: var(--bg); overflow-x: hidden; }
+
+/* ---- Decorative BG ---- */
+.auth-bg { position: fixed; inset: 0; pointer-events: none; z-index: 0; overflow: hidden; }
+.auth-orb {
+  position: absolute; border-radius: 50%;
+  background: radial-gradient(circle, rgba(0,102,255,0.1) 0%, transparent 70%);
+}
+.auth-orb-1 { width: 700px; height: 700px; top: -200px; left: -200px; }
+.auth-orb-2 { width: 500px; height: 500px; bottom: -150px; right: -100px; animation: pulse-slow 8s ease-in-out infinite; }
+@keyframes pulse-slow { 0%,100%{transform:scale(1)} 50%{transform:scale(1.08)} }
+
+/* ---- Layout ---- */
+.auth-layout {
+  min-height: 100vh; display: flex; position: relative; z-index: 1;
+}
+
+/* ---- Left Panel ---- */
+.auth-panel {
+  width: 420px; flex-shrink: 0;
+  background: linear-gradient(155deg, #0044CC 0%, #0066FF 50%, #0088DD 100%);
+  padding: 48px 40px; display: flex; flex-direction: column;
+  color: #fff; position: relative; overflow: hidden;
+}
+.auth-panel::before {
+  content: '';
+  position: absolute; inset: 0;
+  background-image: linear-gradient(rgba(255,255,255,0.04) 1px, transparent 1px),
+                    linear-gradient(90deg, rgba(255,255,255,0.04) 1px, transparent 1px);
+  background-size: 36px 36px;
+}
+
+.auth-logo {
+  font-family: var(--font-display); font-weight: 800; font-size: 1.5rem;
+  color: #fff; text-decoration: none; display: inline-block; margin-bottom: 48px;
+  position: relative; z-index: 1;
+}
+.auth-logo span { color: #00D4FF; }
+
+.auth-panel-headline {
+  font-size: 1.6rem; font-weight: 800; line-height: 1.25; color: #fff;
+  margin-bottom: 14px; position: relative; z-index: 1;
+}
+.auth-panel-sub {
+  opacity: 0.8; font-size: 0.9rem; line-height: 1.7; margin-bottom: 36px;
+  position: relative; z-index: 1;
+}
+
+.auth-panel-stats {
+  display: flex; gap: 24px; margin-bottom: 36px; position: relative; z-index: 1;
+}
+.ap-stat strong { display: block; font-family: var(--font-display); font-size: 1.4rem; font-weight: 800; }
+.ap-stat span { font-size: 0.75rem; opacity: 0.7; }
+
+.auth-testimonial {
+  background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.2);
+  border-radius: var(--radius); padding: 20px; margin-bottom: auto;
+  position: relative; z-index: 1; backdrop-filter: blur(8px);
+}
+.at-quote { font-size: 0.9rem; font-style: italic; margin-bottom: 14px; opacity: 0.9; }
+.at-author { display: flex; align-items: center; gap: 10px; }
+.at-avatar {
+  width: 36px; height: 36px; border-radius: 50%; display: flex; align-items: center;
+  justify-content: center; font-weight: 800; font-size: 0.9rem; flex-shrink: 0;
+}
+.at-author strong { display: block; font-size: 0.82rem; }
+.at-author span { font-size: 0.75rem; opacity: 0.7; }
+
+/* Decorative buildings */
+.auth-panel-visual {
+  position: absolute; bottom: 0; left: 0; right: 0; z-index: 1;
+}
+.building-silhouette {
+  display: flex; align-items: flex-end; gap: 4px; padding: 0 24px;
+  opacity: 0.12;
+}
+.bldg { background: #fff; border-radius: 2px 2px 0 0; }
+.b1 { width: 40px; height: 80px; }
+.b2 { width: 60px; height: 130px; }
+.b3 { width: 50px; height: 110px; }
+.b4 { width: 70px; height: 160px; }
+
+/* ---- Right / Form Panel ---- */
+.auth-form-panel {
+  flex: 1; display: flex; align-items: center; justify-content: center;
+  padding: 48px 24px;
+}
+.auth-form-wrap {
+  width: 100%; max-width: 440px;
+}
+
+.auth-logo-mobile {
+  display: none; font-family: var(--font-display); font-weight: 800; font-size: 1.4rem;
+  color: var(--dark); margin-bottom: 32px;
+}
+.auth-logo-mobile span { color: var(--blue); }
+
+.auth-form-header { margin-bottom: 28px; }
+.auth-form-header h1 { font-size: 1.75rem; font-weight: 800; margin-bottom: 8px; }
+.auth-form-header p { color: var(--mid); font-size: 0.9rem; }
+.auth-form-header a { color: var(--blue); font-weight: 600; }
+
+/* Social buttons */
+.social-login { display: flex; flex-direction: column; gap: 10px; margin-bottom: 20px; }
+.social-btn {
+  display: flex; align-items: center; justify-content: center; gap: 10px;
+  padding: 12px; border: 1.5px solid var(--light); border-radius: var(--radius);
+  background: var(--white); font-family: var(--font-body); font-size: 0.9rem;
+  font-weight: 600; color: var(--dark); cursor: pointer;
+  transition: all var(--transition);
+}
+.social-btn:hover { border-color: var(--blue); background: #F0F5FF; box-shadow: var(--shadow-sm); }
+
+.auth-divider {
+  text-align: center; position: relative; margin: 20px 0;
+}
+.auth-divider::before {
+  content: ''; position: absolute; left: 0; top: 50%; right: 0; height: 1px; background: var(--light);
+}
+.auth-divider span {
+  position: relative; background: var(--bg); padding: 0 12px;
+  font-size: 0.78rem; color: var(--mid); text-transform: uppercase; letter-spacing: 0.06em;
+}
+
+/* Checkbox */
+.form-row-split {
+  display: flex; align-items: center; justify-content: space-between;
+}
+.checkbox-label {
+  display: flex; align-items: center; gap: 8px; cursor: pointer;
+  font-size: 0.875rem; color: var(--mid); user-select: none;
+}
+.checkbox-label input { display: none; }
+.checkbox-custom {
+  width: 18px; height: 18px; border: 1.5px solid var(--light); border-radius: 4px;
+  background: var(--white); display: flex; align-items: center; justify-content: center;
+  transition: all 0.2s; flex-shrink: 0;
+}
+.checkbox-label input:checked + .checkbox-custom {
+  background: var(--blue); border-color: var(--blue);
+}
+.checkbox-label input:checked + .checkbox-custom::after {
+  content: '✓'; color: #fff; font-size: 0.7rem; font-weight: 800;
+}
+.forgot-link { font-size: 0.875rem; color: var(--blue); font-weight: 600; }
+.forgot-link:hover { text-decoration: underline; }
+
+.form-note {
+  text-align: center; font-size: 0.75rem; color: var(--mid); margin-top: 14px; line-height: 1.5;
+}
+.form-note a { color: var(--blue); }
+
+/* Landlord CTA */
+.auth-landlord-cta {
+  margin-top: 28px; padding: 16px; background: rgba(0,102,255,0.06);
+  border: 1px solid rgba(0,102,255,0.15); border-radius: var(--radius);
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  font-size: 0.875rem; color: var(--mid);
+}
+
+/* ---- Modal ---- */
+.modal-overlay {
+  position: fixed; inset: 0; background: rgba(16,24,32,0.6);
+  display: none; align-items: center; justify-content: center;
+  z-index: 200; padding: 24px; backdrop-filter: blur(4px);
+}
+.modal-overlay.open { display: flex; }
+.modal-box {
+  background: var(--white); border-radius: var(--radius-lg); padding: 40px 36px;
+  max-width: 420px; width: 100%; position: relative;
+  animation: modal-in 0.28s cubic-bezier(.4,0,.2,1);
+}
+@keyframes modal-in {
+  from { opacity: 0; transform: scale(0.94) translateY(12px); }
+  to   { opacity: 1; transform: scale(1) translateY(0); }
+}
+.modal-close {
+  position: absolute; top: 16px; right: 16px; background: none; border: none;
+  font-size: 1.4rem; cursor: pointer; color: var(--mid); line-height: 1;
+  width: 32px; height: 32px; border-radius: 50%; display: flex; align-items: center;
+  justify-content: center; transition: background var(--transition);
+}
+.modal-close:hover { background: var(--light); }
+.modal-icon { font-size: 2.5rem; margin-bottom: 16px; }
+.modal-box h2 { font-size: 1.4rem; margin-bottom: 8px; }
+.modal-box p { color: var(--mid); font-size: 0.9rem; margin-bottom: 24px; }
+
+/* ---- Progress indicator (register) ---- */
+.progress-steps {
+  display: flex; align-items: center; margin-bottom: 36px; gap: 0;
+}
+.progress-step {
+  display: flex; flex-direction: column; align-items: center; flex: 1;
+}
+.progress-step-circle {
+  width: 32px; height: 32px; border-radius: 50%; border: 2px solid var(--light);
+  background: var(--white); display: flex; align-items: center; justify-content: center;
+  font-size: 0.8rem; font-weight: 700; color: var(--mid); transition: all 0.3s;
+  position: relative; z-index: 1;
+}
+.progress-step.done .progress-step-circle   { background: var(--blue); border-color: var(--blue); color: #fff; }
+.progress-step.active .progress-step-circle { border-color: var(--blue); color: var(--blue); }
+.progress-step-label { font-size: 0.72rem; color: var(--mid); margin-top: 6px; text-align: center; }
+.progress-step.active .progress-step-label, .progress-step.done .progress-step-label { color: var(--blue); }
+.progress-connector { flex: 1; height: 2px; background: var(--light); margin-bottom: 20px; transition: background 0.3s; }
+.progress-connector.done { background: var(--blue); }
+
+.step-panel { display: none; }
+.step-panel.active { display: block; }
+
+/* Password strength */
+.password-strength { margin-top: 8px; }
+.strength-bar {
+  height: 4px; border-radius: 2px; background: var(--light); margin-bottom: 6px; overflow: hidden;
+}
+.strength-fill { height: 100%; width: 0; border-radius: 2px; transition: width 0.4s, background 0.4s; }
+.strength-text { font-size: 0.75rem; color: var(--mid); }
+
+/* User type cards */
+.user-type-grid { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 12px; margin-bottom: 24px; }
+.user-type-card {
+  border: 2px solid var(--light); border-radius: var(--radius); padding: 18px 12px;
+  text-align: center; cursor: pointer; transition: all 0.2s;
+  background: var(--white);
+}
+.user-type-card:hover { border-color: var(--blue); background: #F0F5FF; }
+.user-type-card.selected { border-color: var(--blue); background: #F0F5FF; }
+.user-type-card input[type="radio"] { display: none; }
+.user-type-icon { font-size: 1.8rem; margin-bottom: 8px; }
+.user-type-label { font-size: 0.8rem; font-weight: 700; color: var(--dark); }
+.user-type-desc { font-size: 0.72rem; color: var(--mid); margin-top: 4px; }
+
+/* Responsive */
+@media (max-width: 860px) {
+  .auth-panel { display: none; }
+  .auth-logo-mobile { display: block; }
+  .auth-form-panel { align-items: flex-start; padding-top: 32px; }
+}
+@media (max-width: 480px) {
+  .auth-form-wrap { padding: 0; }
+  .auth-form-header h1 { font-size: 1.5rem; }
+  .auth-landlord-cta { flex-direction: column; text-align: center; }
+  .user-type-grid { grid-template-columns: 1fr; }
+}

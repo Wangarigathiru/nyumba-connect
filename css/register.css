@@ -1,0 +1,63 @@
+/* ============================================================
+   NYUMBA KE — Register-specific styles
+   ============================================================ */
+
+.step-heading { font-size: 1.35rem; font-weight: 800; margin-bottom: 6px; }
+.step-sub { color: var(--mid); font-size: 0.9rem; margin-bottom: 24px; }
+
+/* Form 2-col row */
+.form-row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+@media(max-width:480px) { .form-row-2 { grid-template-columns: 1fr; } }
+
+/* Info banner */
+.info-banner {
+  display: flex; align-items: flex-start; gap: 12px;
+  background: rgba(0,102,255,0.07); border: 1px solid rgba(0,102,255,0.2);
+  border-radius: var(--radius); padding: 14px; margin-bottom: 20px;
+  font-size: 0.875rem;
+}
+.info-banner strong { display: block; margin-bottom: 2px; }
+.info-banner a { color: var(--blue); font-weight: 600; }
+.info-banner span { font-size: 1.2rem; flex-shrink: 0; margin-top: 1px; }
+.info-banner-purple { background: rgba(124,58,237,0.07); border-color: rgba(124,58,237,0.2); }
+
+/* Password rules */
+.password-rules { margin-bottom: 20px; }
+.pw-rule { font-size: 0.8rem; color: var(--mid); margin-bottom: 5px; transition: color 0.2s; }
+.pw-rule.pass { color: var(--success); }
+.pw-rule.pass::first-letter { content: '✓'; }
+
+/* OTP */
+.verify-icon { font-size: 3.5rem; margin-bottom: 12px; }
+.otp-row {
+  display: flex; gap: 10px; justify-content: center; margin-bottom: 28px;
+}
+.otp-box {
+  width: 52px; height: 60px; border: 2px solid var(--light); border-radius: var(--radius);
+  text-align: center; font-family: var(--font-display); font-size: 1.6rem; font-weight: 800;
+  color: var(--dark); background: var(--white); outline: none;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+.otp-box:focus { border-color: var(--blue); box-shadow: 0 0 0 3px rgba(0,102,255,0.12); }
+.otp-box.filled { border-color: var(--blue); }
+.otp-box.error { border-color: var(--error); }
+
+.otp-actions { display: flex; flex-direction: column; gap: 16px; }
+.resend-text { font-size: 0.85rem; color: var(--mid); }
+.resend-btn { background: none; border: none; color: var(--blue); font-weight: 600; cursor: pointer; font-size: 0.85rem; }
+.resend-btn:hover { text-decoration: underline; }
+.resend-btn:disabled { color: var(--mid); cursor: default; text-decoration: none; }
+.resend-timer { color: var(--mid); }
+
+/* Auth feature list (left panel) */
+.auth-feature-list { margin-bottom: 28px; position: relative; z-index: 1; }
+.auth-feature {
+  display: flex; align-items: flex-start; gap: 12px; margin-bottom: 16px;
+}
+.af-icon {
+  width: 24px; height: 24px; background: rgba(255,255,255,0.2); border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 0.75rem; font-weight: 800; color: #fff; flex-shrink: 0; margin-top: 2px;
+}
+.af-text strong { display: block; font-size: 0.875rem; color: #fff; margin-bottom: 2px; }
+.af-text span { font-size: 0.8rem; opacity: 0.75; }
